@@ -172,6 +172,34 @@
         }
 
         .rate-info strong { color: var(--text-main); }
+
+        .share-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .share-btn {
+            flex: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background-color: transparent;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: var(--text-main);
+            padding: 10px 12px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+        }
+
+        .share-btn:hover { border-color: var(--accent); color: var(--accent); }
+        .share-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+        .share-btn.copied { border-color: var(--success); color: var(--success); }
+        .share-btn svg { flex-shrink: 0; }
         .rate-info .big { color: var(--accent); font-weight: 700; }
 
         .results-grid {
@@ -312,6 +340,7 @@
         @media (max-width: 560px) {
             .results-grid { grid-template-columns: 1fr; }
             .input-row { flex-direction: column; gap: 0; }
+            .share-actions { flex-direction: column; }
         }
     </style>
     <!-- Umami Analytics -->
@@ -365,6 +394,17 @@
     </div>
 
     <div class="rate-info" id="rate-info"></div>
+
+    <div class="share-actions">
+        <button type="button" class="share-btn" id="copy-link" data-label="Kopēt saiti">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+            <span>Kopēt saiti</span>
+        </button>
+        <button type="button" class="share-btn" id="copy-summary" data-label="Kopēt kopsavilkumu">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            <span>Kopēt kopsavilkumu</span>
+        </button>
+    </div>
 
     <div class="tabs">
         <button class="tab-button active" data-tab="tab-storage">Apjoms un kopēšana</button>
@@ -632,6 +672,58 @@
     const sdSlots = document.getElementById('sd-slots');
     const ssdSize = document.getElementById('ssd-size');
 
+    // ============ URL parametri ============
+    // Iestatījumi tiek glabāti adresē, lai aprēķinu var nosūtīt kolēģim. Adresē tikai vērtības, kas atšķiras no noklusējuma.
+    const DEFAULTS = {
+        res: DEFAULT_RES, codec: DEFAULT_CODEC, audio: audioSelect.value, cam: camerasInput.value,
+        h: durationSlider.value, sd: sdSize.value, slots: sdSlots.value, ssd: ssdSize.value, tab: 'storage',
+    };
+    const params = new URLSearchParams(location.search);
+
+    function hasOption(select, value) {
+        return Array.from(select.options).some(o => o.value === value);
+    }
+    function applyParam(key, select) {
+        const v = params.get(key);
+        if (v !== null && hasOption(select, v)) select.value = v;
+    }
+
+    const own = (obj, key) => key !== null && Object.prototype.hasOwnProperty.call(obj, key);
+    const initialRes = own(RES_BY_ID, params.get('res')) ? params.get('res') : DEFAULT_RES;
+    const initialCodec = own(CODEC_BY_ID, params.get('codec')) ? params.get('codec') : DEFAULT_CODEC;
+    applyParam('audio', audioSelect);
+    applyParam('sd', sdSize);
+    applyParam('slots', sdSlots);
+    applyParam('ssd', ssdSize);
+    (function () {
+        const cam = parseInt(params.get('cam'));
+        if (cam >= 1 && cam <= 64) camerasInput.value = cam;
+        const h = parseFloat(params.get('h'));
+        if (h >= 0.5 && h <= 12) durationSlider.value = Math.round(h * 2) / 2;
+    })();
+
+    function currentState() {
+        const active = document.querySelector('.tab-button.active');
+        return {
+            res: resSelect.value, codec: codecSelect.value, audio: audioSelect.value,
+            cam: String(Math.max(1, parseInt(camerasInput.value) || 1)), h: durationSlider.value,
+            sd: sdSize.value, slots: sdSlots.value, ssd: ssdSize.value,
+            tab: active ? active.dataset.tab.replace('tab-', '') : 'storage',
+        };
+    }
+
+    function shareUrl() {
+        const state = currentState();
+        const q = new URLSearchParams();
+        Object.keys(state).forEach(k => { if (state[k] !== DEFAULTS[k]) q.set(k, state[k]); });
+        const qs = q.toString();
+        return location.origin + location.pathname + (qs ? '?' + qs : '');
+    }
+
+    function syncUrl() {
+        try { history.replaceState(null, '', shareUrl()); } catch (e) { /* piem., file:// */ }
+    }
+
     // Izšķirtspēju saraksts
     RESOLUTIONS.forEach(g => {
         const og = document.createElement('optgroup');
@@ -640,7 +732,7 @@
             const o = document.createElement('option');
             o.value = id;
             o.textContent = id;
-            if (id === DEFAULT_RES) o.selected = true;
+            if (id === initialRes) o.selected = true;
             og.appendChild(o);
         });
         resSelect.appendChild(og);
@@ -649,7 +741,7 @@
     // Kodeku saraksts (nosaukumi un Mbps atkarīgi no izšķirtspējas)
     function buildCodecOptions() {
         const res = RES_BY_ID[resSelect.value];
-        const selected = codecSelect.value || DEFAULT_CODEC;
+        const selected = codecSelect.value || initialCodec;
         codecSelect.innerHTML = '';
         CODECS.forEach(g => {
             const og = document.createElement('optgroup');
@@ -665,6 +757,8 @@
             codecSelect.appendChild(og);
         });
     }
+
+    let lastSummary = null;
 
     // ============ Galvenais atjauninājums ============
     function update() {
@@ -764,6 +858,13 @@
                 ' — vajag ' + ssdPerCamera + ' diskus uz kameru vai lielāku disku.';
         }
 
+        lastSummary = {
+            res, codec, channels, cameras, hours, vMbps, aMbps, gbPerHour, camGb, totalGb,
+            sd, slots, sdPerCamera, ssd, ssdPerCamera,
+            sdNotice: sdNotice.textContent, ssdNotice: ssdNotice.textContent,
+        };
+        syncUrl();
+
         // Joslas: katrs SD slots + SSD
         const tab2 = document.getElementById('tab2-bars');
         tab2.innerHTML = '';
@@ -785,7 +886,70 @@
             document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
             btn.classList.add('active');
             document.getElementById(btn.dataset.tab).classList.add('active');
+            syncUrl();
         });
+    });
+
+    // Sākuma cilne no URL
+    if (params.get('tab') === 'media') {
+        document.querySelector('.tab-button[data-tab="tab-media"]').click();
+    }
+
+    // ============ Kopēšana ============
+    function buildSummary() {
+        const d = lastSummary;
+        const fmtH = h => (h % 1 === 0 ? h : h.toFixed(1)) + ' h';
+        const copyTotal = formatTime(d.totalGb * 1000 / COPY_SPEED_MBPS);
+        const copyCam = formatTime(d.camGb * 1000 / COPY_SPEED_MBPS);
+        return [
+            'HyperDeck ieraksts: ' + d.cameras + ' kam. × ' + fmtH(d.hours),
+            d.res.id + ' · ' + codecLabel(d.codec, d.res) + ' (' + (d.codec.gop ? '~' : '') + Math.round(d.vMbps) + ' Mbps) + audio ' + d.channels + ' kan.',
+            'Datu apjoms: ' + d.gbPerHour.toFixed(1) + ' GB/h uz kameru · ' + formatGb(d.camGb) + ' uz kameru · ' + formatGb(d.totalGb) + ' kopā',
+            'SD ' + sizeLabel(d.sd) + ' (' + d.slots + (d.slots === 1 ? ' slots' : ' sloti') + '): ' + (d.sdPerCamera * d.cameras) + ' gab. kopā, ' + d.sdPerCamera + ' uz kameru',
+            'SSD ' + sizeLabel(d.ssd) + ': ' + (d.ssdPerCamera * d.cameras) + ' gab. kopā, ' + d.ssdPerCamera + ' uz kameru',
+            d.sdNotice,
+            d.ssdNotice,
+            'Kopēšana (~100 MB/s): ' + copyTotal + ' visam projektam, ' + copyCam + ' vienai kamerai',
+            'Aprēķins: ' + shareUrl(),
+        ].join('\n');
+    }
+
+    function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+            return navigator.clipboard.writeText(text);
+        }
+        return new Promise((resolve, reject) => {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            const ok = document.execCommand('copy');
+            document.body.removeChild(ta);
+            ok ? resolve() : reject(new Error('copy failed'));
+        });
+    }
+
+    function flash(btn, ok) {
+        const label = btn.querySelector('span');
+        btn.classList.toggle('copied', ok);
+        label.textContent = ok ? '✓ Nokopēts' : 'Neizdevās nokopēt';
+        clearTimeout(btn._t);
+        btn._t = setTimeout(() => {
+            btn.classList.remove('copied');
+            label.textContent = btn.dataset.label;
+        }, 1800);
+    }
+
+    document.getElementById('copy-link').addEventListener('click', e => {
+        const btn = e.currentTarget;
+        copyText(shareUrl()).then(() => flash(btn, true), () => flash(btn, false));
+    });
+    document.getElementById('copy-summary').addEventListener('click', e => {
+        const btn = e.currentTarget;
+        copyText(buildSummary()).then(() => flash(btn, true), () => flash(btn, false));
     });
 
     resSelect.addEventListener('change', () => { buildCodecOptions(); update(); });
