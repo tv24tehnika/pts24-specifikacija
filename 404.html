@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Lapa nav atrasta — PTS 24</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#050507;--panel:#13131b;--white:#fff;
+    --muted:#636370;--muted-d:#9393a3;
+    --tally:#e5281e;--tally-glow:rgba(229,40,30,.5);
+    --line:rgba(255,255,255,.07);
+    --font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    --cond:"Barlow Condensed",var(--font);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{font-family:var(--font);background:var(--black);color:var(--white);-webkit-font-smoothing:antialiased;line-height:1.5;display:flex;flex-direction:column}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 32px;width:100%}
+
+  header{height:58px;display:flex;align-items:center;border-bottom:1px solid var(--line)}
+  .brand{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:17px;letter-spacing:-.02em;color:#fff;text-decoration:none}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--tally);box-shadow:0 0 14px var(--tally-glow)}
+
+  main{flex:1;display:flex;align-items:center;text-align:center;padding:80px 0;position:relative;overflow:hidden;
+    background:radial-gradient(ellipse 70% 55% at 50% 0%,rgba(229,40,30,.16),transparent 62%),var(--black)}
+
+  .tally{display:inline-flex;align-items:center;gap:10px;font-family:var(--cond);text-transform:uppercase;letter-spacing:.24em;font-weight:700;font-size:13px;color:var(--tally);margin-bottom:22px}
+  .tally .dot{animation:blink 1.6s steps(1) infinite}
+  @keyframes blink{50%{opacity:.2;box-shadow:none}}
+
+  .code{font-family:var(--cond);font-weight:700;font-size:clamp(110px,22vw,220px);line-height:.9;letter-spacing:-.02em;
+    background:linear-gradient(172deg,#fff 0%,#fff 40%,#55555f);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:22px}
+  h1{font-size:clamp(26px,4vw,40px);font-weight:700;letter-spacing:-.03em;line-height:1.1;margin-bottom:14px}
+  .lead{font-size:17px;color:var(--muted-d);max-width:480px;margin:0 auto;line-height:1.6}
+  .en{font-size:14px;color:var(--muted);margin-top:8px}
+
+  .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+  .btn-primary,.btn-ghost{padding:14px 30px;border-radius:980px;font-size:15px;font-weight:600;text-decoration:none;letter-spacing:-.01em;transition:transform .2s,opacity .2s,border-color .2s,background .2s}
+  .btn-primary{background:var(--tally);color:#fff}
+  .btn-primary:hover{opacity:.85;transform:translateY(-2px)}
+  .btn-ghost{border:1px solid rgba(255,255,255,.22);color:#fff}
+  .btn-ghost:hover{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.06)}
+  .btn-primary:focus-visible,.btn-ghost:focus-visible,.brand:focus-visible,footer a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+  footer{background:var(--panel);border-top:1px solid var(--line);padding:28px 0;font-size:13px;color:var(--muted)}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  footer a{color:rgba(255,255,255,.78);text-decoration:none;transition:color .2s}
+  footer a:hover{color:#fff}
+
+  @media(max-width:560px){.wrap{padding:0 20px}.btns a{flex:1 1 100%}}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<!-- Umami Analytics: rāda, kuras neeksistējošās adreses tiek atvērtas -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="50b9c497-a5fe-445a-951e-43f3e148fc08"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="/" class="brand"><span class="dot"></span>PTS 24</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="tally"><span class="dot"></span>Nav signāla</div>
+    <div class="code" aria-hidden="true">404</div>
+    <h1>Šāda lapa nav atrasta</h1>
+    <p class="lead">Iespējams, adrese ir mainīta vai ierakstīta ar kļūdu.</p>
+    <p class="en" lang="en">Page not found.</p>
+    <div class="btns">
+      <a href="/" class="btn-primary">Uz sākumlapu</a>
+      <a href="/faq" class="btn-ghost">Biežāk uzdotie jautājumi</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>PTS 24 · Pārvietojamā televīzijas stacija · Rīga</span>
+    <span><a href="tel:+37129242245">+371 29242245</a> · <a href="mailto:pts24lv@gmail.com">pts24lv@gmail.com</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
