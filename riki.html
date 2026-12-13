@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>PTS 24 — Rīki</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <style>
+        :root {
+            --bg: #121824;
+            --card: #1e293b;
+            --card-hover: #243247;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --accent: #38bdf8;
+            --border: #334155;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            padding: 48px 20px 64px;
+            line-height: 1.5;
+        }
+
+        .wrap { max-width: 880px; margin: 0 auto; }
+
+        header { margin-bottom: 36px; }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .brand:hover { color: var(--text); }
+        .brand img { width: 22px; height: 22px; }
+
+        h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.01em; }
+
+        .lead { color: var(--muted); font-size: 15px; margin-top: 6px; }
+
+        h2 {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--muted);
+            margin: 32px 0 12px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 12px;
+        }
+
+        .tool {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 18px 18px 16px;
+            color: inherit;
+            text-decoration: none;
+            transition: background-color 0.15s, border-color 0.15s;
+        }
+
+        .tool:hover { background: var(--card-hover); border-color: var(--accent); }
+        .tool:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+        .tool-name {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .tool-name svg { color: var(--accent); flex-shrink: 0; }
+
+        .tool-desc { color: var(--muted); font-size: 13.5px; }
+
+        .tool-url {
+            margin-top: auto;
+            padding-top: 6px;
+            color: var(--accent);
+            font-size: 12.5px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        }
+
+        footer {
+            margin-top: 40px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 12.5px;
+        }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <header>
+        <a class="brand" href="/"><img src="/favicon.svg" alt="">PTS 24</a>
+        <h1>Rīki</h1>
+        <p class="lead">Iekšējie rīki pasākumu plānošanai un darbam tiešraides laikā.</p>
+    </header>
+
+    <h2>Plānošana</h2>
+    <div class="grid">
+        <a class="tool" href="/calc">
+            <span class="tool-name">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+                HyperDeck ieraksta kalkulators
+            </span>
+            <span class="tool-desc">Datu apjoms, SD karšu un SSD skaits un kopēšanas laiks pēc kodeka, izšķirtspējas, kameru skaita un ilguma.</span>
+            <span class="tool-url">/calc</span>
+        </a>
+        <a class="tool" href="/lens_calc">
+            <span class="tool-name">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg>
+                Kameras FOV kalkulators
+            </span>
+            <span class="tool-desc">Cik platu un augstu skatuves laukumu redz kamera, pēc objektīva, zoom, ekstendera un attāluma (2/3" sensors).</span>
+            <span class="tool-url">/lens_calc</span>
+        </a>
+        <a class="tool" href="/intercom">
+            <span class="tool-name">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+                GreenGo intercom plānotājs
+            </span>
+            <span class="tool-desc">Lietotāji, grupas un aprīkojums. Lejupielāde kā .xlsx vai gatavs Green-GO Control projekts (.gg5).</span>
+            <span class="tool-url">/intercom</span>
+        </a>
+        <a class="tool" href="/piedavajums">
+            <span class="tool-name">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+                Pakalpojumu piedāvājums
+            </span>
+            <span class="tool-desc">Klienta un pasākuma informācija un pakalpojumu saraksts. Saglabāšana failā vai drukāšana / PDF.</span>
+            <span class="tool-url">/piedavajums</span>
+        </a>
+    </div>
+
+    <h2>Tiešraides laikā</h2>
+    <div class="grid">
+        <a class="tool" href="/cg">
+            <span class="tool-name">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+                Titru sagatavošana
+            </span>
+            <span class="tool-desc">Raidījuma titru saraksts un .xlsx fails CasparCG Bridge grafikai.</span>
+            <span class="tool-url">/cg</span>
+        </a>
+        <a class="tool" href="/clock">
+            <span class="tool-name">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                Pulkstenis
+            </span>
+            <span class="tool-desc">Briseles, Londonas un Rīgas laiks pēc servera pulksteņa, nevis datora. Strādā arī bez interneta.</span>
+            <span class="tool-url">/clock</span>
+        </a>
+        <a class="tool" href="/sync/">
+            <span class="tool-name">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                A/V sinhronizācijas tests
+            </span>
+            <span class="tool-desc">Testa kadrs ar zibsni un pīkstienu 1080i50. Audio un video nobīdi nolasa tieši kadrā.</span>
+            <span class="tool-url">/sync/</span>
+        </a>
+    </div>
+
+    <h2>Citi</h2>
+    <div class="grid">
+        <a class="tool" href="/pdf2ppt">
+            <span class="tool-name">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                PDF → PPTX
+            </span>
+            <span class="tool-desc">Katra PDF lapa kļūst par 1920×1080 slaidu uz melna fona. Fails netiek augšupielādēts.</span>
+            <span class="tool-url">/pdf2ppt</span>
+        </a>
+    </div>
+
+    <footer>Lapa nav indeksēta meklētājos. Saiti nodod tikai komandai un sadarbības partneriem.</footer>
+</div>
+</body>
+</html>

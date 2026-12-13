@@ -28,3 +28,7 @@ intercom-planosanas-tabula.xlsx
 
 # GreenGo Control projekti (satur ierīču MAC/IP/sērijas nr.) — tikai lokāli, ne uz git
 *.gg5
+
+# Tehniskā specifikācija (PDF un .md) — tikai lokāli, ne publiski
+PTS_tehniska_specifikacija.md
+PTS24_specifikacija.pdf
